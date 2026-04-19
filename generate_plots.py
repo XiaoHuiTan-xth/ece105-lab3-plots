@@ -79,3 +79,20 @@ def plot_histogram(sensor_a, sensor_b, ax):
     ax.hist(sensor_b, bins=20, alpha=0.5, label='Sensor B')
     ax.legend()
     ax.set_title("Histogram")
+
+def plot_boxplot(sensor_a, sensor_b, ax):
+    """
+    Plot boxplot of sensor readings.
+
+    Parameters
+    ----------
+    sensor_a : np.ndarray
+    sensor_b : np.ndarray
+    ax : matplotlib.axes.Axes
+
+    Returns
+    -------
+    None
+    """
+    ax.boxplot([sensor_a, sensor_b], labels=["A", "B"])
+    ax.set_title("Boxplot")
