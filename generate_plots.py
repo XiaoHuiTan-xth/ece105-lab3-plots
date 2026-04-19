@@ -96,3 +96,15 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     """
     ax.boxplot([sensor_a, sensor_b], labels=["A", "B"])
     ax.set_title("Boxplot")
+
+def main():
+    sensor_a, sensor_b, timestamps = generate_data(seed=42)
+
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
+    plot_histogram(sensor_a, sensor_b, axes[1])
+    plot_boxplot(sensor_a, sensor_b, axes[2])
+
+    plt.tight_layout()
+    plt.savefig("sensor_analysis.png", dpi=150)
