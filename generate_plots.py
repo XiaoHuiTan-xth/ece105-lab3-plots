@@ -60,3 +60,22 @@ def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     ax.set_xlabel("Sensor A (°C)")
     ax.set_ylabel("Sensor B (°C)")
     ax.set_title("Sensor A vs B")
+
+def plot_histogram(sensor_a, sensor_b, ax):
+    """
+    Plot histogram of sensor readings.
+
+    Parameters
+    ----------
+    sensor_a : np.ndarray
+    sensor_b : np.ndarray
+    ax : matplotlib.axes.Axes
+
+    Returns
+    -------
+    None
+    """
+    ax.hist(sensor_a, bins=20, alpha=0.5, label='Sensor A')
+    ax.hist(sensor_b, bins=20, alpha=0.5, label='Sensor B')
+    ax.legend()
+    ax.set_title("Histogram")
