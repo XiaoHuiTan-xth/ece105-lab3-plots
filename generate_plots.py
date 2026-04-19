@@ -108,3 +108,8 @@ def main():
 
     plt.tight_layout()
     plt.savefig("sensor_analysis.png", dpi=150)
+    plt.close()
+
+
+if __name__ == "__main__":
+    main()
